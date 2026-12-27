@@ -1,0 +1,32 @@
+        mpSend({type: 'state', x: P.x, y: P.y, z: P.z, yaw, hp: P.hp, kills});
+      };
+      ws.onmessage = ev => {
+        try { mpHandleMessage(JSON.parse(ev.data)); } catch (_) {}
+      };
+    } catch (_) {}
+  }
+
+  const listEl = $('mp-list');
+  if (listEl) listEl.style.display = 'block';
+  mpSetStatus((isCreator ? 'Oda Kuruldu' : 'Odaya Katılındı') + ' • Kod: ' + MP.room + ' (' + MP.name + ')', '#4ade80');
+  mpSend({type: 'state', x: P.x, y: P.y, z: P.z, yaw, hp: P.hp, kills});
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(location.search);
+  const qRoom = params.get('room');
+  if (qRoom && $('mp-room')) $('mp-room').value = qRoom.toUpperCase();
+  if ($('mp-create-trigger')) $('mp-create-trigger').onclick = mpOpenCreate;
+  if ($('mp-create-confirm')) $('mp-create-confirm').onclick = mpCreateRoom;
+  if ($('mp-create-code')) {
+    $('mp-create-code').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); mpCreateRoom(); }
+    });
+  }
+  if ($('mp-join')) $('mp-join').onclick = mpJoinRoom;
+  if ($('mp-leave')) $('mp-leave').onclick = mpLeave;
+});
+
+reset();requestAnimationFrame(loop);
+</script>
+</body></html>
